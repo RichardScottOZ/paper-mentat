@@ -1,18 +1,30 @@
 # Academic Paper Search Framework Configuration
 
 # Your email - REQUIRED for Unpaywall and polite API access
+# Can also be set via PAPER_MENTAT_EMAIL or CONTACT_EMAIL env var
 contact_email: ""
 
-# SSL - set to false if behind a corporate proxy
-ssl_verify: false
+# SSL verification - keep true unless behind a corporate proxy with custom certs
+# Can also be a path to a CA bundle file
+ssl_verify: true
 
 # CORE.ac.uk API key (register at https://core.ac.uk/services/api)
+# Can also be set via CORE_API_KEY env var
 core_api_key: ""
 
-# Rate limiting
+# Search sources to query (available: core, arxiv, crossref, openalex, pmc)
+sources:
+  - core
+  - arxiv
+  - crossref
+  - openalex
+  - pmc
+
+# Rate limiting & retries
 rate_limit_per_second: 1
+max_retries: 3
 timeout: 30
-user_agent: "paper-mentat/0.1.0 (research-agent)"
+user_agent: "paper-mentat/0.2.0 (research-agent)"
 
 # Output
 output_dir: "results"
@@ -44,5 +56,6 @@ llm_provider: "ollama"  # "ollama" or "openai"
 ollama_base_url: "http://localhost:11434"
 ollama_model: "llama2"
 ollama_timeout: 60
-# openai_api_key: ""
-# openai_model: "gpt-4"
+# openai_api_key: ""  # or set OPENAI_API_KEY env var
+# openai_model: "gpt-4o-mini"
+# openai_base_url: "https://api.openai.com/v1"

@@ -2,3 +2,9 @@ results/
 *.egg-info/
 __pycache__/
 *.pyc
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+.coverage
